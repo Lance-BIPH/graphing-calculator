@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Graphing Calculator · GeoDesmos style + Casio fx-991</title>
+  <!-- Math.js for parsing, algebra, and evaluation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.js"></script>
+  <!-- Plotly for interactive graphing -->
+  <script src="https://cdn.plot.ly/plotly-2.27.1.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+    body {
+      background: #f5f7fb;
+      margin: 0;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .card {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05), 0 2px 6px rgba(0, 0, 0, 0.03);
+      padding: 18px 20px;
+      border: 1px solid #e9eef3;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .col {
+      flex: 1 1 240px;
+      min-width: 200px;
+    }
+    h2, h3 {
+      margin: 0 0 12px 0;
+      font-weight: 500;
+      color: #1e2b3c;
+      font-size: 1.1rem;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    h3 {
+      font-size: 1rem;
+      margin-bottom: 8px;
+      color: #2c3e50;
+    }
+    .graph-container {
+      width: 100%;
+      height: 480px;
+      border-radius: 16px;
+      background: #fff;
+      border: 1px solid #dbe2ea;
+      overflow: hidden;
+    }
+    #plot {
+      width: 100%;
+      height: 100%;
+    }
+    input, select, button {
+      font-size: 0.95rem;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid #cfd9e6;
+      background: white;
+      transition: 0.15s;
+      outline: none;
+      width: 100%;
+    }
+    input:focus, select:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+    }
+    button {
+      background: #f0f4fa;
+      border: 1px solid #cfd9e6;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: auto;
+      min-width: 70px;
+    }
+    button:hover {
+      background: #e4ecf5;
+      border-color: #b3c5da;
+    }
+    button.primary {
+      background: #1e2b3c;
+      border-color: #1e2b3c;
+      color: white;
+    }
+    button.primary:hover {
+      background: #2a3b50;
+    }
+    .flex-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .flex-row > input, .flex-row > select {
+      flex: 1 1 100px;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 12px 0 6px;
+    }
+    .calc-grid button {
+      padding: 12px 0;
+      font-size: 1.1rem;
+      font-weight: 500;
+      background: #f8fafd;
+      border: 1px solid #d0dae8;
+      border-radius: 14px;
+      transition: 0.1s;
+      min-width: 0;
+    }
+    .calc-grid button:active {
+      background: #d9e2ef;
+      transform: scale(0.96);
+    }
+    .casio-input {
+      font-size: 1.4rem;
+      text-align: right;
+      padding: 12px 16px;
+      background: #f2f6fc;
+      border: 1px solid #cbd5e1;
+      border-radius: 18px;
+      font-family: 'Courier New', monospace;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+      width: 100%;
+    }
+    .result-box {
+      background: #eef3fa;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-family: 'Courier New', monospace;
+      font-size: 1.1rem;
+      word-break: break-word;
+      border: 1px solid #d0ddea;
+      min-height: 2.8rem;
+      color: #0b1a2b;
+    }
+    .badge {
+      background: #dbeafe;
+      padding: 2px 10px;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #1e4a8b;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    .small-label {
+      font-size: 0.8rem;
+      color: #4a5a6e;
+      margin-bottom: 4px;
+      font-weight: 500;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid #e2e9f1;
+      margin: 12px 0;
+    }
+    .expression-input {
+      font-family: 'Courier New', monospace;
+    }
+    .plotly .modebar {
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ========== TOP ROW: VOLUME/SURFACE/AREA + ALGEBRA ========== -->
+<div class="row">
+  <!-- VOLUME / SURFACE / AREA CALCULATOR -->
+  <div class="card col">
+    <h2>📦 Volume · Surface · Area</h2>
+    <div class="flex-row" style="margin-bottom: 10px;">
+      <select id="shapeSelect" style="flex:2;">
+        <option value="sphere">Sphere</option>
+        <option value="cylinder">Cylinder</option>
+        <option value="cone">Cone</option>
+        <option value="cube">Cube</option>
+        <option value="cuboid">Cuboid</option>
+      </select>
+      <button id="calcShapeBtn" class="primary" style="flex:1;">Calculate</button>
+    </div>
+    <div id="shapeInputs" class="flex-row" style="margin-bottom: 10px;"></div>
+    <div class="result-box" id="shapeResult">Enter dimensions and click calculate.</div>
+  </div>
+
+  <!-- ALGEBRAIC CALCULATOR -->
+  <div class="card col">
+    <h2>🧮 Algebraic calculator</h2>
+    <div class="small-label">Solve linear (ax + b = 0) or quadratic (ax² + bx + c = 0)</div>
+    <div class="flex-row" style="margin-bottom: 8px;">
+      <input type="number" id="algA" value="1" placeholder="a" step="any" style="flex:1;">
+      <input type="number" id="algB" value="-3" placeholder="b" step="any" style="flex:1;">
+      <input type="number" id="algC" value="2" placeholder="c (optional)" step="any" style="flex:1;">
+    </div>
+    <div class="flex-row">
+      <button id="solveLinearBtn">Linear (ax+b=0)</button>
+      <button id="solveQuadraticBtn">Quadratic (ax²+bx+c=0)</button>
+    </div>
+    <div class="result-box" id="algebraResult" style="margin-top: 10px;">Solutions will appear here.</div>
+  </div>
+</div>
+
+<!-- ========== GRAPHING CALCULATOR (Desmos-like) ========== -->
+<div class="card">
+  <div class="flex-row" style="justify-content: space-between; margin-bottom: 6px;">
+    <h2 style="margin:0;">📈 Graphing calculator</h2>
+    <span class="badge">x from -10 to 10 · y auto</span>
+  </div>
+  <div class="flex-row" style="margin-bottom: 10px;">
+    <input type="text" id="functionInput" class="expression-input" value="sin(x)" placeholder="e.g., sin(x), x^2, exp(x)" style="flex: 4;">
+    <button id="plotBtn" class="primary" style="flex: 0 1 90px;">Plot</button>
+    <button id="clearPlotBtn" style="flex: 0 1 90px;">Clear</button>
+  </div>
+  <div class="graph-container">
+    <div id="plot"></div>
+  </div>
+  <div style="font-size: 0.8rem; color: #4a5a6e; margin-top: 8px;">💡 Use standard math syntax: sin(x), cos(x), x^2, sqrt(x), abs(x), exp(x), log(x).</div>
+</div>
+
+<!-- ========== CASIO FX-991 PLUS STYLE CALCULATOR ========== -->
+<div class="card">
+  <h2>🧪 Casio fx-991 PLUS (emulator)</h2>
+  <input type="text" id="casioDisplay" class="casio-input" value="0" readonly>
+  <div class="calc-grid">
+    <button data-casio="7">7</button>
+    <button data-casio="8">8</button>
+    <button data-casio="9">9</button>
+    <button data-casio="DEL">DEL</button>
+    <button data-casio="4">4</button>
+    <button data-casio="5">5</button>
+    <button data-casio="6">6</button>
+    <button data-casio="AC">AC</button>
+    <button data-casio="1">1</button>
+    <button data-casio="2">2</button>
+    <button data-casio="3">3</button>
+    <button data-casio="*">×</button>
+    <button data-casio="0">0</button>
+    <button data-casio=".">.</button>
+    <button data-casio="=">=</button>
+    <button data-casio="/">÷</button>
+    <button data-casio="+">+</button>
+    <button data-casio="-">−</button>
+    <button data-casio="^">^</button>
+    <button data-casio="sin">sin</button>
+    <button data-casio="cos">cos</button>
+    <button data-casio="tan">tan</button>
+    <button data-casio="sqrt">√</button>
+    <button data-casio="(">(</button>
+    <button data-casio=")">)</button>
+    <button data-casio="pi">π</button>
+    <button data-casio="e">e</button>
+    <button data-casio="log">log</button>
+    <button data-casio="ln">ln</button>
+    <button data-casio="exp">exp</button>
+  </div>
+  <div style="display: flex; gap: 8px; margin-top: 10px;">
+    <button id="casioEvaluate" class="primary" style="flex:2;">Evaluate</button>
+    <button id="casioClear" style="flex:1;">AC</button>
+  </div>
+  <div style="font-size:0.8rem; color:#4a5a6e; margin-top:8px;">Supports + − × ÷ ^, sin, cos, tan, sqrt, log, ln, exp, π, e, parentheses.</div>
+</div>
+
+<script>
+  (function() {
+    // ---------- GLOBAL HELPERS ----------
+    const $ = id => document.getElementById(id);
+
+    // ---------- 1. GRAPHING (PLOTLY) ----------
+    const plotDiv = $('plot');
+    let currentPlotData = [];
+
+    function generateXValues(min = -10, max = 10, steps = 600) {
+      const arr = [];
+      const step = (max - min) / steps;
+      for (let x = min; x <= max; x += step) arr.push(x);
+      return arr;
+    }
+
+    function plotFunction(expr) {
+      if (!expr.trim()) {
+        Plotly.purge(plotDiv);
+        return;
+      }
+      let compiled;
+      try {
+        compiled = math.compile(expr);
+      } catch (e) {
+        alert('Invalid expression: ' + e.message);
+        return;
+      }
+      const xVals = generateXValues(-10, 10, 800);
+      const yVals = [];
+      for (let x of xVals) {
+        try {
+          const y = compiled.evaluate({ x: x, pi: Math.PI, e: Math.E });
+          yVals.push(y);
+        } catch (e) {
+          yVals.push(null); // gap in graph
+        }
+      }
+
+      const trace = {
+        x: xVals,
+        y: yVals,
+        mode: 'lines',
+        type: 'scatter',
+        name: expr,
+        line: { color: '#2563eb', width: 2.5 },
+        connectgaps: false,
+      };
+
+      const layout = {
+        margin: { l: 45, r: 20, t: 20, b: 40 },
+        xaxis: { title: 'x', gridcolor: '#e2e9f1', zerolinecolor: '#b0c0d0' },
+        yaxis: { title: 'y', gridcolor: '#e2e9f1', zerolinecolor: '#b0c0d0' },
+        hovermode: 'closest',
+        plot_bgcolor: '#ffffff',
+        paper_bgcolor: '#ffffff',
+        font: { family: 'system-ui, sans-serif' },
+      };
+
+      Plotly.react(plotDiv, [trace], layout, { responsive: true, displayModeBar: true });
+    }
+
+    $('plotBtn').addEventListener('click', () => {
+      const expr = $('functionInput').value;
+      plotFunction(expr);
+    });
+
+    $('clearPlotBtn').addEventListener('click', () => {
+      Plotly.purge(plotDiv);
+      $('functionInput').value = '';
+    });
+
+    // initial plot
+    window.addEventListener('load', () => {
+      plotFunction('sin(x)');
+    });
+
+    // ---------- 2. VOLUME / SURFACE / AREA CALCULATOR ----------
+    const shapeSelect = $('shapeSelect');
+    const shapeInputs = $('shapeInputs');
+    const shapeResult = $('shapeResult');
+
+    const shapeConfig = {
+      sphere: { fields: [{ name: 'r', label: 'Radius (r)', value: 3 }] },
+      cylinder: { fields: [{ name: 'r', label: 'Radius (r)', value: 2 }, { name: 'h', label: 'Height (h)', value: 5 }] },
+      cone: { fields: [{ name: 'r', label: 'Radius (r)', value: 2 }, { name: 'h', label: 'Height (h)', value: 4 }] },
+      cube: { fields: [{ name: 'a', label: 'Side (a)', value: 3 }] },
+      cuboid: { fields: [{ name: 'l', label: 'Length (l)', value: 4 }, { name: 'w', label: 'Width (w)', value: 3 }, { name: 'h', label: 'Height (h)', value: 2 }] },
+    };
+
+    function renderShapeInputs() {
+      const shape = shapeSelect.value;
+      const config = shapeConfig[shape];
+      shapeInputs.innerHTML = '';
+      config.fields.forEach(f => {
+        const div = document.createElement('div');
+        div.style.flex = '1 1 80px';
+        div.innerHTML = `<div class="small-label">${f.label}</div><input type="number" id="shape_${f.name}" value="${f.value}" step="any" style="width:100%;">`;
+        shapeInputs.appendChild(div);
+      });
+    }
+
+    function calculateShape() {
+      const shape = shapeSelect.value;
+      const resultDiv = shapeResult;
+      try {
+        let v = 0, sa = 0, area = 0;
+        if (shape === 'sphere') {
+          const r = parseFloat($('shape_r').value);
+          if (isNaN(r) || r <= 0) throw new Error('Radius must be positive');
+          v = (4/3) * Math.PI * r**3;
+          sa = 4 * Math.PI * r**2;
+          area = Math.PI * r**2; // cross-sectional area
+        } else if (shape === 'cylinder') {
+          const r = parseFloat($('shape_r').value);
+          const h = parseFloat($('shape_h').value);
+          if (isNaN(r) || isNaN(h) || r <= 0 || h <= 0) throw new Error('Radius and height must be positive');
+          v = Math.PI * r**2 * h;
+          sa = 2 * Math.PI * r * (r + h);
+          area = Math.PI * r**2; // base area
+        } else if (shape === 'cone') {
+          const r = parseFloat($('shape_r').value);
+          const h = parseFloat($('shape_h').value);
+          if (isNaN(r) || isNaN(h) || r <= 0 || h <= 0) throw new Error('Radius and height must be positive');
+          const slant = Math.sqrt(r**2 + h**2);
+          v = (1/3) * Math.PI * r**2 * h;
+          sa = Math.PI * r * (r + slant);
+          area = Math.PI * r**2;
+        } else if (shape === 'cube') {
+          const a = parseFloat($('shape_a').value);
+          if (isNaN(a) || a <= 0) throw new Error('Side must be positive');
+          v = a**3;
+          sa = 6 * a**2;
+          area = a**2; // face area
+        } else if (shape === 'cuboid') {
+          const l = parseFloat($('shape_l').value);
+          const w = parseFloat($('shape_w').value);
+          const h = parseFloat($('shape_h').value);
+          if (isNaN(l) || isNaN(w) || isNaN(h) || l <= 0 || w <= 0 || h <= 0) throw new Error('All dimensions must be positive');
+          v = l * w * h;
+          sa = 2 * (l*w + l*h + w*h);
+          area = l * w; // base area
+        } else {
+          throw new Error('Unknown shape');
+        }
+
+        resultDiv.innerHTML = `
+          <strong>Volume:</strong> ${v.toFixed(4)} <br>
+          <strong>Surface area:</strong> ${sa.toFixed(4)} <br>
+          <strong>Base / cross-sectional area:</strong> ${area.toFixed(4)}
+        `;
+      } catch (e) {
+        resultDiv.innerHTML = `⚠️ ${e.message}`;
+      }
+    }
+
+    shapeSelect.addEventListener('change', () => {
+      renderShapeInputs();
+      shapeResult.innerHTML = 'Enter dimensions and click calculate.';
+    });
+    $('calcShapeBtn').addEventListener('click', calculateShape);
+    renderShapeInputs();
+
+    // ---------- 3. ALGEBRAIC CALCULATOR ----------
+    $('solveLinearBtn').addEventListener('click', () => {
+      const a = parseFloat($('algA').value);
+      const b = parseFloat($('algB').value);
+      const resultBox = $('algebraResult');
+      if (isNaN(a) || isNaN(b)) {
+        resultBox.innerHTML = '⚠️ Please enter valid numbers for a and b.';
+        return;
+      }
+      if (a === 0) {
+        resultBox.innerHTML = b === 0 ? 'Infinite solutions (0 = 0)' : 'No solution (a=0, b≠0)';
+      } else {
+        const x = -b / a;
+        resultBox.innerHTML = `x = ${x.toFixed(6)}`;
+      }
+    });
+
+    $('solveQuadraticBtn').addEventListener('click', () => {
+      const a = parseFloat($('algA').value);
+      const b = parseFloat($('algB').value);
+      const c = parseFloat($('algC').value);
+      const resultBox = $('algebraResult');
+      if (isNaN(a) || isNaN(b) || isNaN(c)) {
+        resultBox.innerHTML = '⚠️ Please enter valid numbers for a, b, c.';
+        return;
+      }
+      if (a === 0) {
+        resultBox.innerHTML = 'Not quadratic (a=0). Use linear solver.';
+        return;
+      }
+      const disc = b*b - 4*a*c;
+      let solText = '';
+      if (disc > 0) {
+        const x1 = (-b + Math.sqrt(disc)) / (2*a);
+        const x2 = (-b - Math.sqrt(disc)) / (2*a);
+        solText = `x₁ = ${x1.toFixed(6)}<br>x₂ = ${x2.toFixed(6)}`;
+      } else if (disc === 0) {
+        const x = -b / (2*a);
+        solText = `x = ${x.toFixed(6)} (double root)`;
+      } else {
+        const real = -b / (2*a);
+        const imag = Math.sqrt(-disc) / (2*a);
+        solText = `x₁ = ${real.toFixed(6)} + ${imag.toFixed(6)}i<br>x₂ = ${real.toFixed(6)} − ${imag.toFixed(6)}i`;
+      }
+      resultBox.innerHTML = solText;
+    });
+
+    // ---------- 4. CASIO FX-991 PLUS EMULATOR ----------
+    const casioDisplay = $('casioDisplay');
+    let casioExpr = '0';
+
+    function updateCasioDisplay(value) {
+      casioExpr = value;
+      casioDisplay.value = casioExpr;
+    }
+
+    document.querySelectorAll('[data-casio]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const val = e.currentTarget.getAttribute('data-casio');
+        if (val === 'AC') {
+          updateCasioDisplay('0');
+        } else if (val === 'DEL') {
+          if (casioExpr.length <= 1 || casioExpr === '0') {
+            updateCasioDisplay('0');
+          } else {
+            updateCasioDisplay(casioExpr.slice(0, -1));
+          }
+        } else if (val === '=') {
+          // evaluate
+          try {
+            let exprToEval = casioExpr
+              .replace(/π/g, 'pi')
+              .replace(/√/g, 'sqrt')
+              .replace(/sin/g, 'sin')
+              .replace(/cos/g, 'cos')
+              .replace(/tan/g, 'tan')
+              .replace(/log/g, 'log10')
+              .replace(/ln/g, 'log')
+              .replace(/exp/g, 'exp');
+            // math.js uses log10 and log (natural)
+            // also handle 'e' constant
+            const result = math.evaluate(exprToEval);
+            const rounded = Math.round(result * 1e12) / 1e12;
+            updateCasioDisplay(String(rounded));
+          } catch (err) {
+            updateCasioDisplay('Error');
+          }
+        } else {
+          // numeric / operator / function
+          const map = { 'sin': 'sin(', 'cos': 'cos(', 'tan': 'tan(', 'sqrt': 'sqrt(', 'log': 'log(', 'ln': 'ln(', 'exp': 'exp(', 'pi': 'π', 'e': 'e' };
+          let appendVal = map[val] || val;
+          if (casioExpr === '0' && !['+','-','*','/','^','.',')'].includes(appendVal)) {
+            updateCasioDisplay(appendVal);
+          } else {
+            updateCasioDisplay(casioExpr + appendVal);
+          }
+        }
+      });
+    });
+
+    $('casioEvaluate').addEventListener('click', () => {
+      try {
+        let exprToEval = casioExpr
+          .replace(/π/g, 'pi')
+          .replace(/√/g, 'sqrt')
+          .replace(/sin/g, 'sin')
+          .replace(/cos/g, 'cos')
+          .replace(/tan/g, 'tan')
+          .replace(/log/g, 'log10')
+          .replace(/ln/g, 'log')
+          .replace(/exp/g, 'exp');
+        const result = math.evaluate(exprToEval);
+        const rounded = Math.round(result * 1e12) / 1e12;
+        updateCasioDisplay(String(rounded));
+      } catch (err) {
+        updateCasioDisplay('Error');
+      }
+    });
+
+    $('casioClear').addEventListener('click', () => {
+      updateCasioDisplay('0');
+    });
+
+    // initial casio display
+    updateCasioDisplay('0');
+
+    // some keyboard support for casio? optional but nice (keep simple)
+  })();
+</script>
+</body>
+</html>
