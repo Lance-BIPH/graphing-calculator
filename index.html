@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Graphing & Casio Calculator</title>
+    <title>Saxon Algebra 1 Cheat Code</title>
     <!-- Math.js for parsing and evaluating expressions -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.js"></script>
     <!-- Plotly for the graph -->
@@ -35,6 +35,7 @@
             height: 100vh;
             overflow: hidden;
             background: #e0e0e0;
+            position: relative;
         }
 
         /* ================= TOP: GRAPHING CALCULATOR (DESMOS STYLE) ================= */
@@ -43,7 +44,9 @@
             display: flex;
             background: #fff;
             border-bottom: 2px solid #ccc;
-            min-height: 0; /* Prevents flex overflow */
+            min-height: 0;
+            position: relative;
+            z-index: 1;
         }
 
         /* Left Sidebar */
@@ -106,7 +109,6 @@
             flex: 1;
             position: relative;
             background: #fdfdfd;
-            /* Grid pattern fallback */
             background-image: 
                 linear-gradient(to right, #e0e0e0 1px, transparent 1px),
                 linear-gradient(to bottom, #e0e0e0 1px, transparent 1px);
@@ -160,29 +162,93 @@
             cursor: pointer;
             color: #333;
             box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            transition: background 0.1s;
         }
-        .desmos-btn:hover {
-            background: #f0f0f0;
-        }
+        .desmos-btn:hover { background: #f0f0f0; }
         .desmos-btn.op { background: #f0f0f0; font-size: 18px; }
         .desmos-btn.blue { background: #e0f0ff; color: #1385e6; }
 
+        /* ================= CHEAT CODE BANNER ================= */
+        .cheat-code-banner {
+            background: #ffeb3b;
+            color: #1e1e1e;
+            text-align: center;
+            padding: 10px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            z-index: 10;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .cheat-code-banner span {
+            background: #1e1e1e;
+            color: #ffeb3b;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 1.3rem;
+            animation: pulse 1.5s infinite alternate;
+        }
 
-        /* ================= BOTTOM: CASIO FX-991 STYLE CALCULATOR ================= */
-        .casio-wrapper {
-            background: #1e1e1e; /* Wrapper background */
-            padding: 12px;
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
+        }
+
+        /* ================= FLOATING CASIO CALCULATOR ================= */
+        .casio-float-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: var(--casio-dark);
+            border-radius: 50%;
             display: flex;
             justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            z-index: 1000;
+            transition: transform 0.2s, background 0.2s;
+            border: 2px solid #444;
+        }
+        .casio-float-btn:hover {
+            transform: scale(1.1);
+            background: #3a3a3a;
+        }
+
+        .casio-wrapper {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            z-index: 999;
+            /* Animation properties */
+            transform-origin: bottom right;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+            transform: scale(0.5);
+            opacity: 0;
+            pointer-events: none;
+        }
+        .casio-wrapper.open {
+            transform: scale(1);
+            opacity: 1;
+            pointer-events: auto;
         }
 
         .casio-calculator {
             background: var(--casio-dark);
             border-radius: 12px;
-            width: 100%;
-            max-width: 700px;
+            width: 380px;
             padding: 12px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
             border: 1px solid #111;
         }
 
@@ -193,31 +259,31 @@
             align-items: center;
             margin-bottom: 8px;
             color: #aaa;
-            font-size: 12px;
+            font-size: 10px;
         }
         .casio-top-bar .left-icons span, .casio-top-bar .right-icons span {
             display: inline-block;
-            padding: 4px 8px;
+            padding: 3px 6px;
             background: #333;
             border-radius: 4px;
-            margin: 0 2px;
+            margin: 0 1px;
             cursor: pointer;
         }
         .casio-top-bar .left-icons span.active { background: #1385e6; color: #fff; }
-        .casio-top-bar .right-icons span.active { background: #fff; color: #000; }
+        .casio-top-bar .right-icons span.active { background: #fff; color: #000; border-radius: 10px;}
 
         /* Display */
         .casio-display {
             background: var(--casio-screen);
             color: #111;
             font-family: 'Courier New', Courier, monospace;
-            font-size: 28px;
+            font-size: 22px;
             font-weight: bold;
             text-align: right;
-            padding: 10px 15px;
+            padding: 8px 12px;
             border-radius: 6px;
-            margin-bottom: 12px;
-            min-height: 60px;
+            margin-bottom: 10px;
+            min-height: 50px;
             display: flex;
             align-items: center;
             justify-content: flex-end;
@@ -229,26 +295,26 @@
         /* Button Grid Base */
         .casio-grid {
             display: grid;
-            gap: 6px;
+            gap: 4px;
         }
 
         /* Top Section: Shift, Alpha, Nav, Mode */
         .casio-top-grid {
             grid-template-columns: 1fr 1fr 2fr 1fr 1fr;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
         }
         .casio-btn {
             background: var(--casio-btn);
             color: var(--casio-text);
             border: none;
-            border-radius: 6px;
-            font-size: 12px;
+            border-radius: 4px;
+            font-size: 10px;
             font-weight: 500;
             display: flex;
             justify-content: center;
             align-items: center;
             cursor: pointer;
-            padding: 8px 4px;
+            padding: 6px 2px;
             box-shadow: 0 2px 0 #111;
             transition: 0.1s;
         }
@@ -256,31 +322,31 @@
             transform: translateY(2px);
             box-shadow: none;
         }
-        .casio-btn.shift { background: var(--casio-shift); color: #000; border-radius: 20px; font-weight: bold; }
-        .casio-btn.alpha { background: var(--casio-alpha); color: #000; border-radius: 20px; font-weight: bold; }
+        .casio-btn.shift { background: var(--casio-shift); color: #000; border-radius: 15px; font-weight: bold; }
+        .casio-btn.alpha { background: var(--casio-alpha); color: #000; border-radius: 15px; font-weight: bold; }
         
         /* Navigation Pad */
         .casio-nav-pad {
             background: #383838;
-            border-radius: 20px;
+            border-radius: 15px;
             display: grid;
             grid-template-columns: 1fr 1fr 1fr;
             grid-template-rows: 1fr 1fr 1fr;
-            gap: 2px;
-            padding: 4px;
+            gap: 1px;
+            padding: 3px;
             place-items: center;
         }
         .nav-btn {
-            width: 18px; height: 18px;
+            width: 14px; height: 14px;
             background: transparent;
             border: none;
             color: #aaa;
-            font-size: 10px;
+            font-size: 8px;
             cursor: pointer;
             display: flex; justify-content: center; align-items: center;
         }
         .nav-center {
-            width: 24px; height: 24px;
+            width: 18px; height: 18px;
             background: #222;
             border-radius: 50%;
             grid-column: 2; grid-row: 2;
@@ -289,11 +355,11 @@
         /* Function Grid */
         .casio-func-grid {
             grid-template-columns: repeat(5, 1fr);
-            margin-bottom: 8px;
+            margin-bottom: 6px;
         }
         .casio-func-grid .casio-btn {
-            font-size: 11px;
-            padding: 6px 2px;
+            font-size: 9px;
+            padding: 5px 1px;
             background: #3a3a3a;
         }
         .casio-func-grid .casio-btn.green-text { color: #7eb87e; }
@@ -304,14 +370,14 @@
         }
         .casio-main-grid .casio-btn {
             background: var(--casio-btn-light);
-            font-size: 16px;
-            padding: 12px 0;
+            font-size: 14px;
+            padding: 10px 0;
             color: #fff;
             font-weight: bold;
         }
         .casio-main-grid .casio-btn.num {
             background: #5b5f66;
-            font-size: 20px;
+            font-size: 18px;
         }
         .casio-main-grid .casio-btn.op {
             background: #35383c;
@@ -324,14 +390,41 @@
         }
         
         /* Utility classes for text colors in top grid */
-        .text-green { color: #7eb87e; font-size: 10px; position: absolute; top: 2px; left: 4px;}
-        .text-red { color: #e57373; font-size: 10px; position: absolute; top: 2px; left: 4px;}
-        .btn-container { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;}
-        .btn-container .main-text { margin-top: 6px; }
-        
+        .text-green { color: #7eb87e; font-size: 8px; position: absolute; top: 1px; left: 2px;}
+        .btn-container { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; width: 100%;}
+        .btn-container .main-text { margin-top: 8px; }
+
+        /* ================= 100 ANIMATIONS (PARTICLES) ================= */
+        #particle-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 500;
+            overflow: hidden;
+        }
+        .particle {
+            position: absolute;
+            font-weight: bold;
+            font-family: monospace;
+            opacity: 0;
+            animation: floatUp 3s ease-out forwards;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.5); opacity: 1; }
+            100% { transform: translateY(-150px) scale(1.5); opacity: 0; }
+        }
+
     </style>
 </head>
 <body>
+
+    <!-- ================= CHEAT CODE BANNER ================= -->
+    <div class="cheat-code-banner">
+        📘 SAXON ALGEBRA 1 CHEAT CODE: <span>PRESS 'H' FOR HELP</span>
+    </div>
 
     <!-- ================= GRAPHING CALCULATOR (DESMOS STYLE) ================= -->
     <div class="desmos-container">
@@ -408,8 +501,12 @@
         </div>
     </div>
 
-    <!-- ================= CASIO FX-991 STYLE CALCULATOR ================= -->
-    <div class="casio-wrapper">
+    <!-- ================= FLOATING CASIO CALCULATOR ================= -->
+    <div class="casio-float-btn" id="casioToggleBtn">
+        🧮
+    </div>
+
+    <div class="casio-wrapper" id="casioWrapper">
         <div class="casio-calculator">
             
             <!-- Top Status Bar -->
@@ -418,10 +515,10 @@
                     <span>≡</span>
                     <span class="active">GO PRO</span>
                 </div>
-                <div class="right-icons" style="display: flex; gap: 4px;">
+                <div class="right-icons" style="display: flex; gap: 2px;">
                     <span>⚙</span>
                     <span>Σ</span>
-                    <span class="active" style="border-radius: 10px; padding: 2px 10px;">DEG</span>
+                    <span class="active">DEG</span>
                     <span>RAD</span>
                     <span>GRA</span>
                     <span>FRAC</span>
@@ -451,7 +548,7 @@
             </div>
 
             <!-- Second Row (Functions) -->
-            <div class="casio-grid casio-func-grid" style="margin-bottom: 6px;">
+            <div class="casio-grid casio-func-grid" style="margin-bottom: 4px;">
                 <button class="casio-btn" style="background: #222;">
                     <div class="btn-container">
                         <span class="text-green">SOLVE</span>
@@ -524,7 +621,7 @@
                 </button>
             </div>
 
-            <div class="casio-grid casio-func-grid" style="margin-bottom: 8px;">
+            <div class="casio-grid casio-func-grid" style="margin-bottom: 6px;">
                 <button class="casio-btn">
                     <div class="btn-container"><span class="text-green">STO</span><span class="main-text">RCL</span></div>
                 </button>
@@ -564,13 +661,16 @@
 
                 <button class="casio-btn num">0</button>
                 <button class="casio-btn num">.</button>
-                <button class="casio-btn op" style="font-size: 12px; background: #555;">Exp</button>
+                <button class="casio-btn op" style="font-size: 10px; background: #555;">Exp</button>
                 <button class="casio-btn blue">Ans</button>
                 <button class="casio-btn blue">=</button>
             </div>
 
         </div>
     </div>
+
+    <!-- Particle Container for Animations -->
+    <div id="particle-container"></div>
 
     <script>
         // ==========================================
@@ -579,16 +679,13 @@
         const plotDiv = document.getElementById('plot');
         const funcInput = document.getElementById('func1');
         
-        // Function to generate points for Plotly
         function drawGraph(exprString) {
-            // Clean up input for math.js (remove 'y = ')
             let cleanExpr = exprString.replace(/y\s*=\s*/i, '').trim();
             if (!cleanExpr) {
                 Plotly.purge(plotDiv);
                 return;
             }
 
-            // Handle LaTeX-ish syntax in the input (\sin -> sin)
             cleanExpr = cleanExpr.replace(/\\sin/g, 'sin').replace(/\\cos/g, 'cos').replace(/\\tan/g, 'tan');
 
             const xVals = [];
@@ -601,15 +698,13 @@
             try {
                 compiled = math.compile(cleanExpr);
             } catch (e) {
-                console.warn("Invalid expression", e);
-                return; // Don't plot if expression is invalid
+                return; 
             }
 
             for (let x = minX; x <= maxX; x += step) {
                 xVals.push(x);
                 try {
                     const y = compiled.evaluate({ x: x, e: Math.E, pi: Math.PI });
-                    // Ensure y is a valid number to avoid Plotly errors
                     yVals.push(isFinite(y) ? y : null); 
                 } catch (e) {
                     yVals.push(null);
@@ -627,20 +722,8 @@
 
             const layout = {
                 margin: { l: 40, r: 20, t: 20, b: 30 },
-                xaxis: { 
-                    zeroline: true, 
-                    zerolinecolor: '#999',
-                    zerolinewidth: 1,
-                    gridcolor: '#e0e0e0',
-                    range: [-10, 10]
-                },
-                yaxis: { 
-                    zeroline: true, 
-                    zerolinecolor: '#999',
-                    zerolinewidth: 1,
-                    gridcolor: '#e0e0e0',
-                    range: [-6, 6]
-                },
+                xaxis: { zeroline: true, zerolinecolor: '#999', zerolinewidth: 1, gridcolor: '#e0e0e0', range: [-10, 10] },
+                yaxis: { zeroline: true, zerolinecolor: '#999', zerolinewidth: 1, gridcolor: '#e0e0e0', range: [-6, 6] },
                 showlegend: false,
                 plot_bgcolor: '#fdfdfd',
                 paper_bgcolor: '#fdfdfd',
@@ -649,15 +732,12 @@
             Plotly.react(plotDiv, [trace], layout, {responsive: true, displayModeBar: false});
         }
 
-        // Draw initial graph
         drawGraph(funcInput.value);
 
-        // Update graph when user types or presses enter
         funcInput.addEventListener('input', (e) => {
             drawGraph(e.target.value);
         });
 
-        // Fix LaTeX slash for user
         funcInput.addEventListener('keyup', (e) => {
             if (e.key === 'Enter') {
                 let val = funcInput.value;
@@ -668,54 +748,45 @@
             }
         });
 
-        // Allow clicking expression to focus input
-        document.querySelector('.desmos-expression-list').addEventListener('click', (e) => {
-            if (e.target.tagName !== 'INPUT') {
-                funcInput.focus();
-            }
-        });
-
         // ==========================================
-        // 2. CASIO CALCULATOR LOGIC
+        // 2. FLOATING CASIO CALCULATOR LOGIC & ANIMATION
         // ==========================================
+        const casioToggleBtn = document.getElementById('casioToggleBtn');
+        const casioWrapper = document.getElementById('casioWrapper');
         const casioScreen = document.getElementById('casio-screen');
         const casioButtons = document.querySelectorAll('.casio-main-grid .casio-btn, .casio-func-grid .casio-btn');
         
         let currentExpression = '';
+        let isCasioOpen = false;
 
-        // Map of button text to internal math representation
+        // Toggle Calculator Visibility with Animation
+        casioToggleBtn.addEventListener('click', () => {
+            isCasioOpen = !isCasioOpen;
+            if (isCasioOpen) {
+                casioWrapper.classList.add('open');
+                casioToggleBtn.style.transform = 'scale(0.8) rotate(90deg)';
+                casioToggleBtn.textContent = '✕';
+            } else {
+                casioWrapper.classList.remove('open');
+                casioToggleBtn.style.transform = 'scale(1) rotate(0deg)';
+                casioToggleBtn.textContent = '🧮';
+            }
+        });
+
         const btnMap = {
-            '×': '*',
-            '÷': '/',
-            '−': '-',
-            'DEL': 'DEL',
-            'AC': 'AC',
-            'Ans': 'Ans',
-            '=': '=',
-            'Exp': 'E',
-            'x⁻¹': '^(-1)',
-            'x²': '^2',
-            'x^': '^',
-            '√': 'sqrt(',
-            'Log': 'log10(',
-            'Ln': 'log(',
-            'Sin': 'sin(',
-            'Cos': 'cos(',
-            'Tan': 'tan(',
-            '(-)': '-'
+            '×': '*', '÷': '/', '−': '-', 'DEL': 'DEL', 'AC': 'AC', 'Ans': 'Ans', '=': '=',
+            'Exp': 'E', 'x⁻¹': '^(-1)', 'x²': '^2', 'x^': '^', '√': 'sqrt(', 'Log': 'log10(',
+            'Ln': 'log(', 'Sin': 'sin(', 'Cos': 'cos(', 'Tan': 'tan(', '(-)': '-'
         };
 
         function updateCasioScreen() {
             casioScreen.textContent = currentExpression || '0';
         }
 
-        // Handle button clicks
         casioButtons.forEach(btn => {
             btn.addEventListener('click', (e) => {
-                // Prevent clicking on the wrapper container text
                 let text = btn.querySelector('.main-text')?.textContent || btn.textContent.trim();
                 
-                // If it's a number or dot, just append
                 if (!isNaN(text) || text === '.') {
                     if (currentExpression === '0') currentExpression = '';
                     currentExpression += text;
@@ -738,15 +809,12 @@
             });
         });
 
-        // Evaluate expression using math.js
         function evaluateCasio() {
             try {
-                // Replace math symbols for math.js
                 let exprToEval = currentExpression
                     .replace(/Ans/g, casioScreen.textContent.includes('Ans') ? '0' : casioScreen.textContent)
-                    .replace(/E/g, 'e'); // For Exp button
+                    .replace(/E/g, 'e');
 
-                // Close any open parentheses automatically
                 const openParens = (exprToEval.match(/\(/g) || []).length;
                 const closeParens = (exprToEval.match(/\)/g) || []).length;
                 for (let i = 0; i < openParens - closeParens; i++) {
@@ -755,9 +823,7 @@
 
                 const result = math.evaluate(exprToEval);
                 
-                // Format result
                 if (typeof result === 'number') {
-                    // Round to avoid floating point weirdness (e.g. 0.1+0.2)
                     let rounded = Math.round(result * 1e10) / 1e10;
                     currentExpression = rounded.toString();
                 } else {
@@ -769,35 +835,51 @@
             updateCasioScreen();
         }
 
-        // Add keyboard support for the Casio calculator
+        // Keyboard support for Casio
         window.addEventListener('keydown', (e) => {
-            // Only capture if user isn't typing in the graph input
             if (document.activeElement.tagName === 'INPUT') return;
+            if (!isCasioOpen) return; // Only work when open
 
             const key = e.key;
             if (!isNaN(key) || key === '.') {
                 if (currentExpression === '0') currentExpression = '';
                 currentExpression += key;
-            } else if (key === '+') {
-                currentExpression += '+';
-            } else if (key === '-') {
-                currentExpression += '-';
-            } else if (key === '*') {
-                currentExpression += '*';
-            } else if (key === '/') {
-                currentExpression += '/';
-            } else if (key === 'Enter' || key === '=') {
+            } else if (key === '+') { currentExpression += '+'; }
+            else if (key === '-') { currentExpression += '-'; }
+            else if (key === '*') { currentExpression += '*'; }
+            else if (key === '/') { currentExpression += '/'; }
+            else if (key === 'Enter' || key === '=') {
                 evaluateCasio();
                 e.preventDefault();
                 return;
-            } else if (key === 'Backspace') {
-                currentExpression = currentExpression.slice(0, -1);
-            } else if (key === 'Escape') {
-                currentExpression = '';
-            }
+            } else if (key === 'Backspace') { currentExpression = currentExpression.slice(0, -1); }
+            else if (key === 'Escape') { currentExpression = ''; }
             updateCasioScreen();
         });
 
-    </script>
-</body>
-</html>
+        // ==========================================
+        // 3. 100 ANIMATIONS (CHEAT CODE PARTICLES)
+        // ==========================================
+        const particleContainer = document.getElementById('particle-container');
+        const mathSymbols = ['+', '−', '×', '÷', '=', 'x', 'y', 'π', '√', '∑', '∫', '∞', 'α', 'β', 'θ', 'λ', 'Δ', 'Ω', '1', '2', '3', '4', '5', '6', '7', '8', '9', '0'];
+        const colors = ['#ff5722', '#4caf50', '#2196f3', '#9c27b0', '#ffeb3b', '#00bcd4', '#e91e63'];
+
+        function spawnParticles() {
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    
+                    // Random Math Symbol
+                    particle.textContent = mathSymbols[Math.floor(Math.random() * mathSymbols.length)];
+                    
+                    // Random Position
+                    const x = Math.random() * window.innerWidth;
+                    const y = window.innerHeight - (Math.random() * 100); // Start from bottom
+                    
+                    particle.style.left = `${x}px`;
+                    particle.style.top = `${y}px`;
+                    
+                    // Random Styling
+                    particle.style.color = colors[Math.floor(Math.random() * colors.length)];
+                    particle.style.fontSize
